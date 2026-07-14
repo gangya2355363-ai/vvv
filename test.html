@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .info-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        
+        .info-section h2 {
+            color: #667eea;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .info-section p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #764ba2;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #653a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+        }
+        
+        .output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            display: none;
+            color: #333;
+        }
+        
+        .output.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 测试页面</h1>
+        
+        <div class="info-section">
+            <h2>📌 页面信息</h2>
+            <p>这是一个简单的测试HTML页面，用于验证基本功能。</p>
+        </div>
+        
+        <div class="info-section">
+            <h2>⏰ 当前时间</h2>
+            <p id="currentTime">加载中...</p>
+        </div>
+        
+        <div class="info-section">
+            <h2>📊 用户信息</h2>
+            <p>浏览器: <span id="browser">检测中...</span></p>
+            <p>操作系统: <span id="os">检测中...</span></p>
+        </div>
+        
+        <div class="button-group">
+            <button class="btn-primary" onclick="updateTime()">更新时间</button>
+            <button class="btn-secondary" onclick="showAlert()">点击我</button>
+            <button class="btn-primary" onclick="toggleOutput()">显示/隐藏输出</button>
+        </div>
+        
+        <div class="output" id="output">
+            <strong>✅ 测试输出：</strong>
+            <p id="outputText">测试成功！这是一个可交互的页面。</p>
+        </div>
+    </div>
+    
+    <script>
+        // 更新当前时间
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleString('zh-CN');
+            document.getElementById('currentTime').textContent = timeString;
+        }
+        
+        // 初始化时间
+        updateTime();
+        setInterval(updateTime, 1000);
+        
+        // 显示提示框
+        function showAlert() {
+            alert('👋 你好！这是一个测试提示框');
+        }
+        
+        // 切换输出显示
+        function toggleOutput() {
+            const output = document.getElementById('output');
+            output.classList.toggle('show');
+        }
+        
+        // 检测浏览器和操作系统
+        function detectBrowser() {
+            const ua = navigator.userAgent;
+            let browser = '未知';
+            let os = '未知';
+            
+            if (ua.indexOf('Chrome') > -1) browser = 'Chrome';
+            else if (ua.indexOf('Safari') > -1) browser = 'Safari';
+            else if (ua.indexOf('Firefox') > -1) browser = 'Firefox';
+            else if (ua.indexOf('Edge') > -1) browser = 'Edge';
+            
+            if (ua.indexOf('Windows') > -1) os = 'Windows';
+            else if (ua.indexOf('Mac') > -1) os = 'macOS';
+            else if (ua.indexOf('Linux') > -1) os = 'Linux';
+            else if (ua.indexOf('Android') > -1) os = 'Android';
+            else if (ua.indexOf('iPhone') > -1) os = 'iOS';
+            
+            document.getElementById('browser').textContent = browser;
+            document.getElementById('os').textContent = os;
+        }
+        
+        detectBrowser();
+    </script>
+</body>
+</html>
